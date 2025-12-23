@@ -41,6 +41,29 @@ pin point:
     - Physical convergence: incorrect results
 
 
-  
-    
+This lecture will use the pitzDaily from the pimpleFoam module.
+For the pimpleFoam when running it in the turbulence model, we need the turbulence properties.
+- K
+- epsilon
+- nut (turbulent viscosity where nu = kinematic viscosity and T standing for turbulence)
+- p (pressure) 
+- u (velocity)
+
+but for now we can skip the turbulence model and just use the pressure and velocity initial.
+
+Time Stepping and CFL condition
+- Time step
+  - how much the information travles accross a computaional grid cell
+  - too big-time stepp
+    good time stepping if there is 3 cell [v]->[v]->[v]
+    if it to big [v]->[]->[v] by passing the second cell (the information propagates than one grid cell)
+    it will cause divergence (inaccurate solution) and non-physical results
+  - too small-time step
+    make computationally expensive (take more time to finish)
+- Information transport should not "overtake" the physical transport
+  - Courant-Friedrichs-Lewy (CFL) conditon - Co
+    - One-dimensional: Co = u (t2-t1)/(x2-x1)
+    - Less or equal to one
+    - Finer mesh -> smaller time step
+    - intial time step: max velocity and smallest mesh size
 

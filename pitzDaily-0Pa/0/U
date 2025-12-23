@@ -1,0 +1,53 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2506                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volVectorField;
+    object      U;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 1 -1 0 0 0 0]; //(kg, meter, second, kelvin, mole, candela, ampere)
+// because this dimenesion for meter is 1, second is -1, and the other is 0, we can assume that this is the
+// dimension for velocity (m/s)
+
+internalField   uniform (0 0 0); //because there is 3 axis, we need to define 3 value for velocity vector
+
+boundaryField
+{
+    inlet
+    {
+        type            fixedValue;
+        value           uniform (10 0 0); // we set the inlet velocity to be 10 m/s in x direction
+    }
+
+    outlet
+    {
+        type            zeroGradient; // we set zero gradient for velocity at the outlet
+    }
+
+    upperWall
+    {
+        type            noSlip; // just for fun, we set a banana boundary condition here
+    }
+
+    lowerWall
+    {
+        type            noSlip;
+    }
+
+    frontAndBack
+    {
+        type            empty;
+    }
+}
+
+
+// ************************************************************************* //
